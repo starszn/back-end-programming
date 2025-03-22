@@ -8,7 +8,7 @@ import com.d288.tomi.entities.Vacation;
 
 import java.util.Optional;
 
-@CrossOrigin("http://vacationbooking.s3-website.us-east-2.amazonaws.com")
+@CrossOrigin
 @Repository
 public interface VacationRepository extends JpaRepository<Vacation, Long> {
 

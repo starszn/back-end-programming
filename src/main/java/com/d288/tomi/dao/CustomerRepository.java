@@ -5,6 +5,6 @@ import org.springframework.web.bind.annotation.CrossOrigin;
 import com.d288.tomi.entities.Customer;
 
 
-@CrossOrigin("http://vacationbooking.s3-website.us-east-2.amazonaws.com")
+@CrossOrigin
 public interface CustomerRepository extends JpaRepository<Customer, Long> {
 }
