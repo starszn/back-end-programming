@@ -1,5 +1,6 @@
 package com.d288.tomi.services;
 
+import com.d288.tomi.entities.Customer;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 import com.d288.tomi.dao.CartRepository;
@@ -15,6 +16,7 @@ public class CheckoutServiceImpt implements CheckoutService {
 
     private CartRepository cartRepository;
 
+
     public CheckoutServiceImpt(CartRepository cartRepository) {
         this.cartRepository = cartRepository;
     }
@@ -25,7 +27,10 @@ public class CheckoutServiceImpt implements CheckoutService {
 
         // retrieve data for cart and cartItems
         Cart cart = purchase.getCart();
+
+        //populate cart with cartItems
         Set<CartItem> cartItems = purchase.getCartItems();
+        cartItems.forEach(item -> cart.add(item));
 
         // Display an error message to the Order confirmation page
         if (cartItems.isEmpty()) {
@@ -33,7 +38,8 @@ public class CheckoutServiceImpt implements CheckoutService {
         }
 
         // associate cart with cartItems
-        cartItems.forEach(item -> cart.add(item));
+        //cartItems.forEach(item -> cart.add(item));
+
 
         // generate order tracking number and set cart.orderTrackingNumber
         String orderTrackingNumber = generateOrderTrackingNumber();
@@ -41,6 +47,8 @@ public class CheckoutServiceImpt implements CheckoutService {
 
         // set cart.status to "ordered"
         cart.setStatus(StatusType.ordered);
+        //Customer customer= purchase.getCustomer();
+        //Object add = customer.add;
 
         // save cart to the database
         cartRepository.save(cart);

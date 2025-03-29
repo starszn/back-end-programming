@@ -5,7 +5,7 @@ import com.d288.tomi.services.CheckoutService;
 import com.d288.tomi.services.Purchase;
 import com.d288.tomi.services.PurchaseResponse;
 
-@CrossOrigin("http://vacationbooking.s3-website.us-east-2.amazonaws.com")
+@CrossOrigin("http://localhost:4200")
 @RestController
 @RequestMapping("/api/checkout")
 public class CheckoutController {

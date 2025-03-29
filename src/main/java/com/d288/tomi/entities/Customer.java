@@ -18,6 +18,7 @@ import java.util.Set;
 @Setter
 public class Customer {
 
+    //public Object add;
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "customer_id")
@@ -28,6 +29,8 @@ public class Customer {
 
     @Column(name= "customer_last_name", nullable = false)
     private String lastName;
+
+
 
     @Column(name= "address", nullable = false)
     private String address;
@@ -49,7 +52,10 @@ public class Customer {
     @ManyToOne
     @JoinColumn(name= "division_id", referencedColumnName = "division_id", nullable = false)
     private Division division;
+// need to add method and add Cart to the carts
 
+    // set customer
+    // udemy section 23 chapter 206
     @OneToMany(mappedBy= "customer", cascade = CascadeType.ALL)
     @JsonIgnore
     private Set<Cart> carts;

@@ -50,16 +50,16 @@ public class Cart {
     private Customer customer;
 
     @OneToMany(mappedBy = "cart", cascade = CascadeType.ALL)
-    @JsonIgnore
-    private Set<CartItem> cartItem = new HashSet<>();
+    //@JsonIgnore
+    private Set<CartItem> cartItems = new HashSet<>();
 
     public void add(CartItem item) {
 
         if (item != null) {
-            if (cartItem == null) {
-                cartItem = new HashSet<>();
+            if (cartItems == null) {
+                cartItems = new HashSet<>();
             }
-            cartItem.add(item);
+            cartItems.add(item);
             System.out.println("Cart being added: " + this);
             item.setCart(this);
         }
